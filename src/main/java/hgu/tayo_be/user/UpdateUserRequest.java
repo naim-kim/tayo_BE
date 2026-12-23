@@ -1,4 +1,4 @@
-package hgu.tayo_be.User;
+package hgu.tayo_be.user;
 
 import lombok.Data;
 

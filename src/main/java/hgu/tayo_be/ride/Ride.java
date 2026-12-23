@@ -1,7 +1,7 @@
-package hgu.tayo_be.Ride;
+package hgu.tayo_be.ride;
 
-import hgu.tayo_be.Guest.Guest;
-import hgu.tayo_be.User.User;
+import hgu.tayo_be.guest.Guest;
+import hgu.tayo_be.user.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

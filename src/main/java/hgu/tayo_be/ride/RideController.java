@@ -1,4 +1,4 @@
-package hgu.tayo_be.Ride;
+package hgu.tayo_be.ride;
 
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;

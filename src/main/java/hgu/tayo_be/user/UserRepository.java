@@ -1,4 +1,4 @@
-package hgu.tayo_be.User;
+package hgu.tayo_be.user;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

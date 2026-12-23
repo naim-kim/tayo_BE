@@ -1,4 +1,4 @@
-package hgu.tayo_be.Guest;
+package hgu.tayo_be.guest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;

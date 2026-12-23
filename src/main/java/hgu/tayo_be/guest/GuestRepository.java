@@ -1,7 +1,7 @@
-package hgu.tayo_be.Guest;
+package hgu.tayo_be.guest;
 
-import hgu.tayo_be.Ride.Ride;
-import hgu.tayo_be.User.User;
+import hgu.tayo_be.ride.Ride;
+import hgu.tayo_be.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

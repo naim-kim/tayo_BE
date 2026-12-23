@@ -1,6 +1,6 @@
-package hgu.tayo_be.Ride;
+package hgu.tayo_be.ride;
 
-import hgu.tayo_be.Guest.GuestDTO;
+import hgu.tayo_be.guest.GuestDTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

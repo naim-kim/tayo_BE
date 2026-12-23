@@ -1,8 +1,8 @@
-package hgu.tayo_be.Guest;
-import hgu.tayo_be.Ride.Ride;
-import hgu.tayo_be.Ride.RideRepository;
-import hgu.tayo_be.User.User;
-import hgu.tayo_be.User.UserRepository;
+package hgu.tayo_be.guest;
+import hgu.tayo_be.ride.Ride;
+import hgu.tayo_be.ride.RideRepository;
+import hgu.tayo_be.user.User;
+import hgu.tayo_be.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

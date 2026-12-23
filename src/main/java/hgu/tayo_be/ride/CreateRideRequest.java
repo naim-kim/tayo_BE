@@ -1,4 +1,4 @@
-package hgu.tayo_be.Ride;
+package hgu.tayo_be.ride;
 import lombok.Data;
 
 import java.time.LocalDate;

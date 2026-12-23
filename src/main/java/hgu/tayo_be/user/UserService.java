@@ -1,4 +1,4 @@
-package hgu.tayo_be.User;
+package hgu.tayo_be.user;
 import hgu.tayo_be.exception.AlreadyExistsException;
 import hgu.tayo_be.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;

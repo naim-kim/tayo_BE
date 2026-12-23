@@ -1,8 +1,8 @@
-package hgu.tayo_be.Ride;
+package hgu.tayo_be.ride;
 
-import hgu.tayo_be.Guest.GuestDTO;
-import hgu.tayo_be.User.User;
-import hgu.tayo_be.User.UserRepository;
+import hgu.tayo_be.guest.GuestDTO;
+import hgu.tayo_be.user.User;
+import hgu.tayo_be.user.UserRepository;
 import hgu.tayo_be.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

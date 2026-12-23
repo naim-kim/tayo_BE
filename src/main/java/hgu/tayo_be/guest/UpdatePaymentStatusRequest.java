@@ -1,4 +1,4 @@
-package hgu.tayo_be.Guest;
+package hgu.tayo_be.guest;
 import lombok.Data;
 
 @Data

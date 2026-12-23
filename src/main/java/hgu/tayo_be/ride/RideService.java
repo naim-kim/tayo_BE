@@ -111,11 +111,11 @@ public class RideService {
             ride.setStartDay(request.getStartDay());
         }
 
-        // Handle endDay based on type
-        if (request.getType() == Ride.RideType.FIXED) {
-            ride.setEndDay(request.getEndDay());
-        } else {
+        // endDay only applies to FIXED (recurring) rides; keep it unless a new one is sent.
+        if (ride.getType() != Ride.RideType.FIXED) {
             ride.setEndDay(null);
+        } else if (request.getEndDay() != null) {
+            ride.setEndDay(request.getEndDay());
         }
 
         if (request.getDepartureTime() != null && !request.getDepartureTime().isEmpty()) {

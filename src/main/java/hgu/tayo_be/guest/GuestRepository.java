@@ -15,4 +15,5 @@ public interface GuestRepository extends JpaRepository<Guest, UUID> {
     List<Guest> findByRide(Ride ride);
     Optional<Guest> findByUserAndRide(User user, Ride ride);
     boolean existsByUserAndRide(User user, Ride ride);
+    long countByRide(Ride ride);
 }

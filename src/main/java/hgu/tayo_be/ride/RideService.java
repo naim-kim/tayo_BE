@@ -4,6 +4,7 @@ import hgu.tayo_be.guest.GuestDTO;
 import hgu.tayo_be.user.User;
 import hgu.tayo_be.user.UserRepository;
 import hgu.tayo_be.exception.ResourceNotFoundException;
+import hgu.tayo_be.exception.RideFullException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,12 +30,12 @@ public class RideService {
         User host = userRepository.findById(request.getHostId())
                 .orElseThrow(() -> new ResourceNotFoundException("Host not found with id: " + request.getHostId()));
 
-        // Initialize stops with 6 empty slots
-        List<String> stops = new ArrayList<>(6);
+        // The app shows a fixed number of stop slots; pad with empty strings
+        List<String> stops = new ArrayList<>(Ride.MAX_STOPS);
         if (request.getStops() != null && !request.getStops().isEmpty()) {
             stops.addAll(request.getStops());
         }
-        while (stops.size() < 6) {
+        while (stops.size() < Ride.MAX_STOPS) {
             stops.add("");
         }
 
@@ -128,7 +129,7 @@ public class RideService {
 
         if (request.getStops() != null) {
             List<String> stops = new ArrayList<>(request.getStops());
-            while (stops.size() < 6) {
+            while (stops.size() < Ride.MAX_STOPS) {
                 stops.add("");
             }
             ride.setStops(stops);
@@ -143,6 +144,11 @@ public class RideService {
         }
 
         if (request.getGuestNumber() != null) {
+            int joined = ride.getGuests().size();
+            if (request.getGuestNumber() < joined) {
+                throw new RideFullException(
+                        "Ride already has " + joined + " guests; cannot reduce seats to " + request.getGuestNumber());
+            }
             ride.setGuestNumber(request.getGuestNumber());
         }
 

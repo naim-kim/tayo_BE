@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import hgu.tayo_be.exception.ResourceNotFoundException;
 import hgu.tayo_be.exception.AlreadyExistsException;
+import hgu.tayo_be.exception.RideFullException;
 
 import java.util.List;
 import java.util.UUID;
@@ -27,18 +28,16 @@ public class GuestService {
         User user = userRepository.findById(request.getUserId())
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + request.getUserId()));
 
-        Ride ride = rideRepository.findById(request.getRideId())
+        // Row lock until commit: concurrent joins are checked one at a time.
+        Ride ride = rideRepository.findByIdForUpdate(request.getRideId())
                 .orElseThrow(() -> new ResourceNotFoundException("Ride not found with id: " + request.getRideId()));
 
-        // Check if user is already a guest in this ride
         if (guestRepository.existsByUserAndRide(user, ride)) {
             throw new AlreadyExistsException("User is already a guest in this ride");
         }
 
-        // Check if there's room for more guests
-        List<Guest> currentGuests = guestRepository.findByRide(ride);
-        if (currentGuests.size() >= ride.getGuestNumber()) {
-            throw new AlreadyExistsException("Ride is already full");
+        if (guestRepository.countByRide(ride) >= ride.getGuestNumber()) {
+            throw new RideFullException("Ride is already full (" + ride.getGuestNumber() + " seats)");
         }
 
         Guest guest = Guest.builder()

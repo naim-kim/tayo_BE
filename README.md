@@ -7,6 +7,7 @@
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.4-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![JPA](https://img.shields.io/badge/Spring_Data_JPA-59666C?style=flat-square)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+[![CI](https://github.com/naim-kim/tayo_BE/actions/workflows/ci.yml/badge.svg)](https://github.com/naim-kim/tayo_BE/actions/workflows/ci.yml)
 
 **Period:** 2025.04 – 2025.05 · **App:** [tayo_FE (Flutter)](https://github.com/naim-kim/tayo_FE)
 
@@ -35,15 +36,29 @@ User (host) 1 ──< Ride >── * Guest ── User
 
 Swagger UI: `/swagger-ui/index.html`
 
+### Rules and errors
+
+Request bodies are validated (`jakarta.validation`); errors come back as
+[RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details.
+
+| Status | When |
+|---|---|
+| `400` | invalid body, e.g. `guestNumber` outside 1–10, `departureTime` not `HH:mm`, more than 6 stops; field messages in `errors` |
+| `404` | user, ride or guest not found |
+| `409` | joining a **full ride**, joining the same ride twice, lowering seats below the guests already joined, duplicate email |
+
+Seat count is enforced under a row lock on the ride (`SELECT … FOR UPDATE`), so
+two people can't take the last seat at the same moment.
+
 ## Structure
 
 ```
 hgu.tayo_be
-├─ User/    entity · DTO · repository · service · controller
+├─ user/       entity · DTO · repository · service · controller
 ├─ ride/
-├─ Guest/
-├─ config/  CORS, Swagger
-└─ exception/  AlreadyExists, ResourceNotFound
+├─ guest/
+├─ config/     CORS, Swagger
+└─ exception/  domain exceptions + global handler (404 / 409 / 400)
 ```
 
 ## Run
@@ -53,7 +68,16 @@ hgu.tayo_be
 ./gradlew bootRun
 ```
 
+## Tests
+
+```bash
+./gradlew test
+```
+
+Tests run on the `test` profile with in-memory H2 (MySQL mode), so no database
+is needed. They cover ride creation, joining, the full-ride `409`, payment-status
+updates, validation errors, and a concurrency test where six users race for two
+seats. CI runs `./gradlew build` on every push and pull request.
+
 ## Next steps
 - Authentication (currently identified by email)
-- Seat-count validation when guests join
-- Package naming cleanup (`User`/`Guest` → lowercase) and tests

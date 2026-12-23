@@ -1,6 +1,7 @@
 package hgu.tayo_be.guest;
 
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +19,7 @@ public class GuestController {
 
     @Operation(summary = "Add a guest to a ride", description = "Adds a new guest to a specified ride with the provided information.")
     @PostMapping
-    public ResponseEntity<GuestDTO> addGuestToRide(@RequestBody CreateGuestRequest request) {
+    public ResponseEntity<GuestDTO> addGuestToRide(@Valid @RequestBody CreateGuestRequest request) {
         return new ResponseEntity<>(guestService.addGuestToRide(request), HttpStatus.CREATED);
     }
 
@@ -44,7 +45,7 @@ public class GuestController {
     @PatchMapping("/{guestId}/payment-status")
     public ResponseEntity<GuestDTO> updatePaymentStatus(
             @PathVariable UUID guestId,
-            @RequestBody UpdatePaymentStatusRequest request) {
+            @Valid @RequestBody UpdatePaymentStatusRequest request) {
         return ResponseEntity.ok(guestService.updatePaymentStatus(guestId, request));
     }
 

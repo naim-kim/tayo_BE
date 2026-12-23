@@ -2,7 +2,6 @@ package hgu.tayo_be.guest;
 
 import hgu.tayo_be.ride.Ride;
 import hgu.tayo_be.user.User;
-import io.swagger.v3.oas.models.media.UUIDSchema;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

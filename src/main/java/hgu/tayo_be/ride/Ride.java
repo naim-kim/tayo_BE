@@ -21,6 +21,9 @@ import java.util.List;
 @AllArgsConstructor
 public class Ride {
 
+    public static final int MAX_STOPS = 6;
+    public static final int MAX_SEATS = 10;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long rideId;
@@ -45,6 +48,7 @@ public class Ride {
     @ElementCollection
     @CollectionTable(name = "ride_stops", joinColumns = @JoinColumn(name = "ride_id"))
     @Column(name = "stop")
+    @Builder.Default
     private List<String> stops = new ArrayList<>();
 
     @Column(name = "announcement")
@@ -57,6 +61,7 @@ public class Ride {
     private Integer guestNumber;
 
     @OneToMany(mappedBy = "ride", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private List<Guest> guests = new ArrayList<>();
 
     public enum RideType {

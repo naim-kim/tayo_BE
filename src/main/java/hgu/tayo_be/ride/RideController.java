@@ -1,6 +1,7 @@
 package hgu.tayo_be.ride;
 
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +19,7 @@ public class RideController {
 
     @Operation(summary = "Create a new ride", description = "Creates a new ride with the provided details.")
     @PostMapping
-    public ResponseEntity<RideDTO> createRide(@RequestBody CreateRideRequest request) {
+    public ResponseEntity<RideDTO> createRide(@Valid @RequestBody CreateRideRequest request) {
         RideDTO createdRide = rideService.createRide(request);
         return new ResponseEntity<>(createdRide, HttpStatus.CREATED);
     }
@@ -54,7 +55,7 @@ public class RideController {
     @PatchMapping("/{rideId}")
     public ResponseEntity<RideDTO> updateRide(
             @PathVariable Long rideId,
-            @RequestBody UpdateRideRequest request) {
+            @Valid @RequestBody UpdateRideRequest request) {
         RideDTO updatedRide = rideService.updateRide(rideId, request);
         return ResponseEntity.ok(updatedRide);
     }

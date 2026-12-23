@@ -1,6 +1,7 @@
 package hgu.tayo_be.user;
 
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +18,7 @@ public class UserController {
 
     @Operation(summary = "Create a new user", description = "Creates a new user account with the provided information.")
     @PostMapping
-    public ResponseEntity<UserDTO> createUser(@RequestBody CreateUserRequest request) {
+    public ResponseEntity<UserDTO> createUser(@Valid @RequestBody CreateUserRequest request) {
         UserDTO createdUser = userService.createUser(request);
         return new ResponseEntity<>(createdUser, HttpStatus.CREATED);
     }
@@ -40,7 +41,7 @@ public class UserController {
     @PatchMapping("/{userId}")
     public ResponseEntity<UserDTO> updateUser(
             @PathVariable UUID userId,
-            @RequestBody UpdateUserRequest request) {
+            @Valid @RequestBody UpdateUserRequest request) {
         UserDTO updatedUser = userService.updateUser(userId, request);
         return ResponseEntity.ok(updatedUser);
     }

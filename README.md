@@ -47,8 +47,10 @@ Request bodies are validated (`jakarta.validation`); errors come back as
 | `404` | user, ride or guest not found |
 | `409` | joining a **full ride**, joining the same ride twice, lowering seats below the guests already joined, duplicate email |
 
-Seat count is enforced under a row lock on the ride (`SELECT … FOR UPDATE`), so
-two people can't take the last seat at the same moment.
+Joining a ride and updating it both start by locking the ride row
+(`SELECT … FOR UPDATE`), so seat checks on one ride run one at a time. The lock comes
+before any other read: under MySQL's `REPEATABLE READ`, an earlier plain `SELECT`
+would fix the snapshot and hide guests who joined during the wait.
 
 ## Structure
 
@@ -71,13 +73,20 @@ hgu.tayo_be
 ## Tests
 
 ```bash
-./gradlew test
+./gradlew test        # in-memory H2, no database needed
+
+docker run -d --name tayo-test-mysql -p 3306:3306 \
+  -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=tayo_test mysql:8.4
+./gradlew mysqlTest   # seat races on real MySQL
 ```
 
-Tests run on the `test` profile with in-memory H2 (MySQL mode), so no database
-is needed. They cover ride creation, joining, the full-ride `409`, payment-status
-updates, validation errors, and a concurrency test where six users race for two
-seats. CI runs `./gradlew build` on every push and pull request.
+- `test` covers ride creation, joining, the full-ride `409`, payment-status updates,
+  validation errors and a basic join race.
+- `mysqlTest` covers the races H2 can't show: riders competing for the last seats, the
+  same user joining twice at once, and lowering seats while someone joins. It recreates
+  its tables, so use a throwaway database; `MYSQL_TEST_URL` overrides the address.
+
+CI runs both on every push and pull request.
 
 ## Next steps
 - Authentication (currently identified by email)

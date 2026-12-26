@@ -38,5 +38,18 @@ dependencies {
 }
 
 tasks.named('test') {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        excludeTags 'mysql'
+    }
+}
+
+// Needs a MySQL server: see src/test/resources/application-mysql-test.yml
+tasks.register('mysqlTest', Test) {
+    description = 'Runs the tests tagged mysql against a real MySQL server.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'mysql'
+    }
 }

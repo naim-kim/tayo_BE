@@ -100,7 +100,8 @@ public class RideService {
 
     @Transactional
     public RideDTO updateRide(Long rideId, UpdateRideRequest request) {
-        Ride ride = rideRepository.findById(rideId)
+        // Same lock as joining, so the seat check below can't miss a guest who is joining right now.
+        Ride ride = rideRepository.findByIdForUpdate(rideId)
                 .orElseThrow(() -> new ResourceNotFoundException("Ride not found with id: " + rideId));
 
         if (request.getType() != null) {

@@ -18,7 +18,7 @@ public interface RideRepository extends JpaRepository<Ride, Long> {
     List<Ride> findByStartDayGreaterThanEqual(LocalDate date);
     List<Ride> findByTypeAndStartDayGreaterThanEqual(Ride.RideType type, LocalDate date);
 
-    /** Locks the ride row so two guests can't take the last seat at the same time. */
+    /** Locks the ride row until commit, so seat checks run one at a time. Call it before any other read. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select r from Ride r where r.rideId = :rideId")
     Optional<Ride> findByIdForUpdate(@Param("rideId") Long rideId);

@@ -25,12 +25,13 @@ public class GuestService {
 
     @Transactional
     public GuestDTO addGuestToRide(CreateGuestRequest request) {
-        User user = userRepository.findById(request.getUserId())
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + request.getUserId()));
-
-        // Row lock until commit: concurrent joins are checked one at a time.
+        // Must be the first read: on MySQL (REPEATABLE READ) an earlier plain SELECT would fix the
+        // snapshot, and the checks below would miss guests who joined while this call waited for the lock.
         Ride ride = rideRepository.findByIdForUpdate(request.getRideId())
                 .orElseThrow(() -> new ResourceNotFoundException("Ride not found with id: " + request.getRideId()));
+
+        User user = userRepository.findById(request.getUserId())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + request.getUserId()));
 
         if (guestRepository.existsByUserAndRide(user, ride)) {
             throw new AlreadyExistsException("User is already a guest in this ride");

@@ -16,6 +16,14 @@
 | [Naim Kim](https://github.com/naim-kim) | Backend (all) + Frontend |
 | [Donggun Cho](https://github.com/Dongun614) | Frontend |
 
+## Screens
+
+![App screens: login, ride list, fixed rides, new ride](docs/screenshots/app-screens-phone.png)
+
+![API docs (Swagger UI)](docs/screenshots/api-docs.png)
+
+<sub>The app is <a href="https://github.com/naim-kim/tayo_FE">tayo_FE</a> running against this backend locally, with sample rides.</sub>
+
 ## Domain
 
 ```
